@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f47">
+  <meta name="description" content="แบบสำรวจพฤติกรรม DISC สัตว์ 4 ทิศ เลือกการ์ดที่ตรงกับตัวคุณเพื่อค้นหาแนวโน้มบุคลิกหลักและบุคลิกรอง">
+  <title>DISC Card Compass — สัตว์ 4 ทิศ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="DISC Card Compass หน้าแรก"><span class="brand-mark">✦</span><span>DISC Card Compass</span></a>
+    <button class="button button-quiet" id="headerReset" type="button" hidden>เริ่มใหม่</button>
+  </header>
+
+  <main id="main">
+    <section class="intro view is-active" id="introView" aria-labelledby="introTitle">
+      <div class="intro-copy">
+        <p class="eyebrow">DISC · สัตว์ 4 ทิศ</p>
+        <h1 id="introTitle">เลือกสิ่งที่เป็นคุณ<br><span>แล้วค้นพบทิศของตัวเอง</span></h1>
+        <p class="lead">สำรวจ 80 พฤติกรรม แล้วเลือกให้ครบ <strong>24 พฤติกรรม</strong> ที่เกิดขึ้นกับคุณบ่อยที่สุดในช่วง 6–12 เดือนที่ผ่านมา</p>
+        <div class="intro-actions">
+          <button class="button button-primary" id="startButton" type="button">เริ่มเลือกพฤติกรรม <span aria-hidden="true">→</span></button>
+          <button class="button button-text" id="resumeButton" type="button" hidden>ทำต่อจากครั้งที่แล้ว</button>
+        </div>
+        <ul class="trust-list">
+          <li><span>80</span> การ์ดพฤติกรรม</li>
+          <li><span>24</span> การ์ดที่ต้องเลือก</li>
+          <li><span>8–12</span> นาทีโดยประมาณ</li>
+        </ul>
+      </div>
+
+      <aside class="method-card" aria-labelledby="methodTitle">
+        <div class="method-icon" aria-hidden="true">◎</div>
+        <p class="eyebrow">ก่อนเริ่ม</p>
+        <h2 id="methodTitle">เลือกจากตัวตนจริง ไม่ใช่ตัวตนที่อยากเป็น</h2>
+        <ol>
+          <li><span>1</span><div><strong>กำหนดบริบทเดียว</strong><small>นึกถึงตัวคุณในการทำงานช่วง 6–12 เดือนล่าสุด</small></div></li>
+          <li><span>2</span><div><strong>เลือกสิ่งที่เกิดบ่อย</strong><small>แตะหรือลากการ์ดที่ตรงกับคุณจริง ๆ</small></div></li>
+          <li><span>3</span><div><strong>เลือกให้ครบ 24 ใบ</strong><small>จำนวนคงที่ช่วยให้คุณต้องจัดลำดับสิ่งที่เด่นที่สุด</small></div></li>
+        </ol>
+        <details>
+          <summary>เหตุผลที่กำหนด 24 พฤติกรรม</summary>
+          <p>ไม่มีจำนวนการ์ดที่ทำให้เช็กลิสต์นี้เทียบเท่าเครื่องมือ DISC ที่ผ่านการรับรอง การกำหนด 24 ใบเป็นกติกาของเว็บเพื่อให้คะแนนเปรียบเทียบกันได้และลดการเลือกทุกข้อ ผลใช้เพื่อการเรียนรู้และสนทนา ไม่ใช่การวินิจฉัยหรือคัดเลือกบุคลากร</p>
+        </details>
+      </aside>
+    </section>
+
+    <section class="assessment view" id="assessmentView" aria-labelledby="assessmentTitle">
+      <div class="assessment-heading">
+        <div><p class="eyebrow">คลังพฤติกรรม</p><h1 id="assessmentTitle">ข้อไหนที่ “ใช่คุณ” จริง ๆ</h1><p>เลือกจากสิ่งที่คุณทำโดยธรรมชาติ ไม่ใช่สิ่งที่ตำแหน่งงานบังคับให้ทำ</p></div>
+        <div class="selection-dial" aria-label="จำนวนพฤติกรรมที่เลือก"><strong id="selectedCount">0</strong><span>/ 24</span><small id="readinessText">เริ่มเลือกได้เลย</small></div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-label"><span>ความพร้อมของผลประเมิน</span><strong id="progressPercent">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="progressBar"></span></div>
+        <div class="progress-marks"><span>ข้อมูลยังน้อย</span><span>เริ่มเห็นแนวโน้ม</span><span>พร้อมประเมิน</span></div>
+      </div>
+
+      <div class="assessment-layout">
+        <section class="pool-panel" aria-labelledby="poolTitle">
+          <div class="panel-toolbar">
+            <div><h2 id="poolTitle">การ์ดพฤติกรรมทั้งหมด</h2><p id="poolSummary">แสดงครบทั้ง 80 พฤติกรรมในหน้าเดียว</p></div>
+            <label class="search-box"><span class="sr-only">ค้นหาพฤติกรรม</span><input id="searchInput" type="search" placeholder="ค้นหาพฤติกรรม…" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+          </div>
+          <div class="behavior-grid drop-zone" id="poolGrid" aria-label="การ์ดพฤติกรรมที่ยังไม่ได้เลือก"></div>
+        </section>
+
+        <aside class="selected-panel drop-zone" id="selectedPanel" aria-labelledby="selectedTitle">
+          <div class="selected-heading"><div><p class="eyebrow">นี่คือตัวฉัน</p><h2 id="selectedTitle">พฤติกรรมที่เลือก</h2></div><button class="clear-button" id="clearButton" type="button">ล้างทั้งหมด</button></div>
+          <div class="selected-empty" id="selectedEmpty"><span aria-hidden="true">↙</span><strong>แตะหรือลากการ์ดมาที่นี่</strong><small>เลือกเฉพาะสิ่งที่เกิดขึ้นกับคุณบ่อยจริง ๆ</small></div>
+          <div class="selected-list" id="selectedList"></div>
+          <div class="selection-limit"><span id="remainingText">เลือกอีก 24 พฤติกรรม</span><small>เลือกได้สูงสุด 24 ใบ</small></div>
+          <button class="button button-primary evaluate-button" id="evaluateButton" type="button" disabled>ดูผลประเมิน <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results view" id="resultsView" aria-labelledby="resultTitle">
+      <div class="result-hero" id="resultHero">
+        <p class="eyebrow">ผลสำรวจพฤติกรรมของคุณ</p>
+        <div class="result-animal" id="resultAnimal">🐂</div>
+        <p class="result-code" id="resultCode">D · Dominance</p>
+        <h1 id="resultTitle">กระทิง — นักขับเคลื่อน</h1>
+        <p class="result-summary" id="resultSummary"></p>
+        <div class="result-tags" id="resultTags"></div>
+      </div>
+
+      <div class="result-grid">
+        <section class="result-card score-card" aria-labelledby="scoreTitle">
+          <div class="card-heading"><div><p class="eyebrow">ภาพรวม 4 ทิศ</p><h2 id="scoreTitle">สัดส่วนพฤติกรรมที่คุณเลือก</h2></div><span class="clarity-badge" id="clarityBadge">แนวโน้มชัดเจน</span></div>
+          <div class="score-list" id="scoreList"></div>
+          <p class="card-note" id="clarityNote"></p>
+        </section>
+
+        <section class="result-card full-card identity-card" aria-labelledby="profileTitle">
+          <p class="eyebrow">บุคลิกหลักเชิงลึก</p><h2 id="profileTitle">ตัวตน วิธีคิด และสิ่งที่คนอื่นสัมผัสได้จากคุณ</h2><p class="large-copy" id="profileText"></p>
+          <div class="personal-mirror"><span class="mirror-label">ภาพสะท้อนเฉพาะจากคำตอบ 24 ใบ</span><p id="personalMirrorText"></p><div class="primary-evidence" id="primaryEvidence"></div></div>
+          <div class="identity-grid" id="identityGrid"></div>
+        </section>
+
+        <section class="result-card full-card" aria-labelledby="insightTitle">
+          <p class="eyebrow">เข้าใจตัวเองให้ลึกขึ้น</p><h2 id="insightTitle">แรงขับเคลื่อน จุดแข็ง และสิ่งที่ควรพัฒนา</h2>
+          <div class="insight-grid">
+            <div class="insight-block drive"><h3>⚡ อะไรที่ขับเคลื่อนคุณ</h3><ul id="driveList"></ul></div>
+            <div class="insight-block strength"><h3>✦ จุดแข็ง</h3><ul id="strengthList"></ul></div>
+            <div class="insight-block weakness"><h3>! จุดอ่อนที่ควรระวัง</h3><ul id="weaknessList"></ul></div>
+            <div class="insight-block growth"><h3>↗ สิ่งที่ควรพัฒนา</h3><ul id="growthList"></ul></div>
+          </div>
+        </section>
+
+        <section class="result-card full-card" aria-labelledby="communicationTitle">
+          <p class="eyebrow">คู่มือการสื่อสารกับคุณ</p><h2 id="communicationTitle">สื่อสารอย่างไรให้ได้ผล</h2>
+          <div class="communication-grid"><div class="works"><h3>✓ วิธีที่ได้ผล</h3><ul id="doList"></ul></div><div class="fails"><h3>× วิธีที่ไม่ได้ผล</h3><ul id="dontList"></ul></div></div>
+        </section>
+
+        <section class="result-card full-card secondary-card" aria-labelledby="secondaryTitle">
+          <p class="eyebrow">มิติรองของคุณ</p><h2 id="secondaryTitle"></h2><p class="large-copy" id="secondaryText"></p>
+          <div class="secondary-grid"><div><h3>มิติรองขับเคลื่อนคุณอย่างไร</h3><ul id="secondaryDriveList"></ul></div><div><h3>เมื่อสองมิติทำงานร่วมกัน</h3><ul id="secondaryWatchList"></ul></div></div>
+        </section>
+
+        <section class="result-card full-card situations-card" aria-labelledby="situationsTitle">
+          <p class="eyebrow">คุณในสถานการณ์ต่าง ๆ</p><h2 id="situationsTitle">พฤติกรรมที่อาจปรากฏตามบริบท</h2>
+          <p class="section-intro">บุคลิกไม่ได้ทำงานเหมือนกันทุกเวลา การเข้าใจตัวเองในหลายบริบทช่วยให้เลือกการตอบสนองได้ดีขึ้น</p>
+          <div class="situation-grid" id="situationGrid"></div>
+        </section>
+
+        <section class="result-card full-card reflection-card" aria-labelledby="reflectionTitle">
+          <p class="eyebrow">คำถามเพื่อการเติบโต</p><h2 id="reflectionTitle">20 คำถามที่ช่วยให้คุณเปลี่ยนมุมมองและสร้างความสัมพันธ์ที่ดีขึ้น</h2>
+          <p class="section-intro">ไม่ต้องตอบทั้งหมดในครั้งเดียว เลือกสัปดาห์ละ 1–2 ข้อ เขียนคำตอบ และทดลองพฤติกรรมใหม่ในสถานการณ์จริง</p>
+          <ol class="reflection-list" id="reflectionList"></ol>
+        </section>
+
+        <section class="result-card full-card selected-evidence" aria-labelledby="evidenceTitle"><p class="eyebrow">คำตอบของคุณ</p><h2 id="evidenceTitle">24 พฤติกรรมที่ใช้คำนวณผล</h2><div class="evidence-list" id="evidenceList"></div></section>
+      </div>
+
+      <div class="result-actions"><button class="button button-primary" id="copyButton" type="button">คัดลอกสรุปผล</button><button class="button button-quiet" id="printButton" type="button">พิมพ์ / บันทึก PDF</button><button class="button button-text" id="restartButton" type="button">ทำใหม่อีกครั้ง</button></div>
+      <div class="research-note"><strong>หมายเหตุเรื่องมาตรฐาน</strong><p>เครื่องมือนี้เป็นเช็กลิสต์เพื่อการเรียนรู้ ไม่ใช่ Everything DiSC® หรือแบบประเมินทางจิตวิทยาที่ผ่านการรับรอง เครื่องมือที่ผ่านการตรวจสอบใช้การให้คะแนนทุกข้อความและทดสอบความเที่ยง–ความตรงอย่างเป็นระบบ</p><a href="https://www.everythingdisc.com/the-science-behind-disc" target="_blank" rel="noopener">อ่านหลักการประเมินจาก Everything DiSC ↗</a></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer><span>DISC Card Compass</span><span>เข้าใจตนเองเพื่อสื่อสารและทำงานร่วมกันได้ดีขึ้น</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
